@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/song.dart';
+import '../widgets/image_loader.dart';
 
 class PlayerScreen extends StatefulWidget {
   final Song song;
@@ -176,20 +177,15 @@ class _PlayerScreenState extends State<PlayerScreen>
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(size / 2),
-                        child: Image.network(
-                          widget.song.imageUrl,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) {
-                            return Container(
+                        child: ImageLoader.cover(widget.song.imageUrl, fit: BoxFit.cover,
+                            fallback: Container(
                               color: const Color(0xFF2A2A2A),
                               child: Icon(
                                 Icons.music_note,
                                 size: size * 0.4,
                                 color: const Color(0xFF1DB954),
                               ),
-                            );
-                          },
-                        ),
+                            )),
                       ),
                     );
                   },

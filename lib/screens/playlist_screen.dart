@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../models/playlist.dart';
 import '../models/song.dart';
 import 'player_screen.dart';
+import '../widgets/image_loader.dart';
 
 class PlaylistScreen extends StatefulWidget {
   final Playlist playlist;
@@ -76,20 +77,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
         background: Stack(
           fit: StackFit.expand,
           children: [
-            Image.network(
-              widget.playlist.imageUrl,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Container(
-                  color: const Color(0xFF2A2A2A),
-                  child: const Icon(
-                    Icons.music_note,
-                    size: 100,
-                    color: Color(0xFF1DB954),
-                  ),
-                );
-              },
-            ),
+            ImageLoader.cover(widget.playlist.imageUrl, fit: BoxFit.cover),
             Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -160,20 +148,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.network(
-              widget.playlist.imageUrl,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Container(
-                  color: const Color(0xFF2A2A2A),
-                  child: const Icon(
-                    Icons.music_note,
-                    size: 30,
-                    color: Color(0xFF1DB954),
-                  ),
-                );
-              },
-            ),
+            child: ImageLoader.cover(widget.playlist.imageUrl, fit: BoxFit.cover),
           ),
         ),
         const SizedBox(width: 16),
@@ -250,20 +225,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.network(
-              song.imageUrl,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Container(
-                  color: const Color(0xFF2A2A2A),
-                  child: const Icon(
-                    Icons.music_note,
-                    size: 25,
-                    color: Color(0xFF1DB954),
-                  ),
-                );
-              },
-            ),
+            child: ImageLoader.cover(song.imageUrl, fit: BoxFit.cover),
           ),
         ),
         title: Text(

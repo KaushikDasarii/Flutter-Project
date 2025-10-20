@@ -7,6 +7,7 @@ import '../models/song.dart';
 import 'playlist_screen.dart';
 import 'player_screen.dart';
 import 'profile_screen.dart';
+import '../widgets/image_loader.dart';
 
 class HomeScreen extends StatefulWidget {
   final String? userEmail;
@@ -190,22 +191,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ],
                 ),
-                child: ClipRRect(
+              child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: Image.network(
-                    playlist.imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        color: const Color(0xFF2A2A2A),
-                        child: const Icon(
-                          Icons.music_note,
-                          size: 50,
-                          color: Color(0xFF1DB954),
-                        ),
-                      );
-                    },
-                  ),
+                child: ImageLoader.cover(playlist.imageUrl),
                 ),
               ),
               const SizedBox(height: 8),
@@ -293,20 +281,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.network(
-                  song.imageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: const Color(0xFF2A2A2A),
-                      child: const Icon(
-                        Icons.music_note,
-                        size: 30,
-                        color: Color(0xFF1DB954),
-                      ),
-                    );
-                  },
-                ),
+                child: ImageLoader.cover(song.imageUrl),
               ),
             ),
             const SizedBox(height: 4),
@@ -403,21 +378,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Expanded(
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12),
-                child: Image.network(
-                  album.imageUrl,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: const Color(0xFF2A2A2A),
-                      child: const Icon(
-                        Icons.album,
-                        size: 50,
-                        color: Color(0xFF1DB954),
-                      ),
-                    );
-                  },
-                ),
+                child: ImageLoader.cover(album.imageUrl, fit: BoxFit.cover),
               ),
             ),
             const SizedBox(height: 8),
